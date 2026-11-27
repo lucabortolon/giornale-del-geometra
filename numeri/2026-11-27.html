@@ -1,0 +1,157 @@
+<!doctype html><html lang='it'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Il Giornale del Geometra · N. 0 (prova) · 27/11/2026</title><style>
+:root{--ink:#1b1915;--paper:#f7f2e6;--muted:#5f584a;--rule:#b9ae97;--red:#9b2c1f;--pw:min(94vw,calc((100vh - 70px)*315/470))}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#3b3833}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:Georgia,'Times New Roman',serif;color:var(--ink);overflow:hidden}
+.book{position:relative;width:var(--pw);aspect-ratio:315/470;perspective:2600px}
+.page{position:absolute;inset:0;background:var(--paper);container-type:inline-size;transform-origin:left center;transition:transform .9s cubic-bezier(.4,.1,.2,1),box-shadow .9s;backface-visibility:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45);overflow:hidden;background-image:linear-gradient(90deg,rgba(0,0,0,.07),transparent 3%,transparent 97%,rgba(0,0,0,.05))}
+.page.turned{transform:rotateY(-178deg);pointer-events:none;box-shadow:none}
+.sheet{position:absolute;inset:3.2cqw 3.6cqw 2.8cqw;display:flex;flex-direction:column;font-size:2cqw;line-height:1.4}
+.ears{display:flex;justify-content:space-between;align-items:flex-end;gap:2cqw}.ear{width:17cqw;border:.15cqw solid var(--ink);padding:.8cqw;font-size:1.25cqw;line-height:1.25;text-align:center}.ear b{display:block;font-size:1.6cqw}
+.masthead{flex:1;text-align:center;font-family:'Old English Text MT','UnifrakturMaguntia',Georgia,serif;font-size:6.4cqw;line-height:1;white-space:nowrap}
+.motto{text-align:center;font-style:italic;font-size:1.3cqw;color:var(--muted);margin-top:.6cqw}
+.datebar{display:flex;justify-content:space-between;border-top:.45cqw solid var(--ink);border-bottom:.15cqw solid var(--ink);margin-top:1cqw;padding:.45cqw 0;font-size:1.22cqw;text-transform:uppercase;letter-spacing:.12cqw}
+.running{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.45cqw double var(--ink);padding-bottom:.6cqw;font-size:1.22cqw;text-transform:uppercase;letter-spacing:.12cqw}.running .t{font-family:'Old English Text MT',Georgia,serif;font-size:3.2cqw;text-transform:none;letter-spacing:0}
+.section{background:var(--ink);color:var(--paper);font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:1.35cqw;letter-spacing:.3cqw;text-transform:uppercase;padding:.45cqw 1cqw;margin:1.4cqw 0 1cqw}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);column-gap:1.6cqw;align-content:start}.col-rule{border-left:.12cqw solid var(--rule);padding-left:1.6cqw}
+.kicker{font-family:Arial,Helvetica,sans-serif;font-size:1.15cqw;font-weight:bold;letter-spacing:.2cqw;text-transform:uppercase;color:var(--red)}
+h1,h2,h3{margin:.3cqw 0 .7cqw;font-weight:bold;line-height:1.06}h1{font-size:5.6cqw}h2{font-size:3.1cqw}h3{font-size:2.15cqw}
+.deck{font-style:italic;font-size:2cqw;line-height:1.3;color:#36322a;margin-bottom:1cqw}
+.body{text-align:justify;hyphens:auto}.cols2{column-count:2;column-gap:1.6cqw;column-rule:.12cqw solid var(--rule)}
+.body p{margin:0 0 .7cqw;text-indent:1.4cqw}.body p:first-child{text-indent:0}
+.drop::first-letter{float:left;font-size:5.3cqw;line-height:.85;padding:.35cqw .6cqw 0 0;font-weight:bold}
+.byline{font-family:Arial,Helvetica,sans-serif;font-size:1.1cqw;color:var(--muted);margin:.2cqw 0 .8cqw;text-transform:uppercase;letter-spacing:.1cqw}
+a.src{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-size:1.15cqw;font-weight:bold;color:var(--red);text-decoration:none;border-bottom:.12cqw solid var(--red);margin-top:.3cqw}a.src:hover{background:var(--red);color:var(--paper)}
+.jump{font-family:Arial,Helvetica,sans-serif;font-size:1.15cqw;font-style:italic;color:var(--muted);cursor:pointer}.jump b{color:var(--ink)}
+.hr{border-top:.15cqw solid var(--ink);margin:1.2cqw 0}.hr-thin{border-top:.12cqw solid var(--rule);margin:1cqw 0}
+.box{border:.2cqw solid var(--ink);padding:1.1cqw}.box.dark{background:var(--ink);color:var(--paper)}.box.dark a{color:#f0c062}
+.box h4{margin:0 0 .8cqw;font-family:Arial,Helvetica,sans-serif;font-size:1.3cqw;letter-spacing:.25cqw;text-transform:uppercase}
+.agenda{width:100%;border-collapse:collapse}.agenda td{padding:.55cqw 0;border-top:.12cqw solid rgba(247,242,230,.25);vertical-align:top}.agenda .d{font-weight:bold;font-size:2.3cqw;line-height:1;color:#f0c062;width:7.5cqw}.agenda .d small{display:block;font-size:1.05cqw;font-family:Arial,sans-serif;text-transform:uppercase}
+.index a{display:flex;justify-content:space-between;gap:.6cqw;color:inherit;text-decoration:none;padding:.55cqw 0;border-bottom:.12cqw dotted var(--rule);cursor:pointer}.index a span:last-child{font-family:Arial,sans-serif;font-weight:bold;white-space:nowrap}
+.figures{display:grid;grid-template-columns:1fr 1fr;gap:1cqw}.fig{font-size:1.25cqw;line-height:1.25;border-top:.3cqw solid var(--ink);padding-top:.5cqw}.fig b{display:block;font-size:3.6cqw;line-height:1;color:var(--red)}
+.quote{font-size:2.5cqw;line-height:1.2;font-style:italic;border-top:.4cqw solid var(--ink);border-bottom:.15cqw solid var(--ink);padding:1cqw 0;margin:1cqw 0}
+.warn{font-family:Arial,sans-serif;font-size:1.1cqw;background:#efe3c4;padding:.6cqw .8cqw;margin:.6cqw 0}
+.folio{display:flex;justify-content:space-between;border-top:.15cqw solid var(--ink);margin-top:auto;padding-top:.5cqw;font-family:Arial,sans-serif;font-size:1.1cqw;color:var(--muted)}
+.corner{position:absolute;bottom:0;width:9cqw;height:9cqw;cursor:pointer;z-index:5}.corner.next{right:0;background:linear-gradient(135deg,transparent 50%,rgba(0,0,0,.12) 50%,#ddd3bd 58%,var(--paper) 75%)}.corner.next:hover{width:11cqw;height:11cqw}
+nav{display:flex;align-items:center;gap:14px;font-family:Arial,Helvetica,sans-serif;color:#efe9dc;font-size:14px;user-select:none}nav button,nav a{background:#efe9dc;color:#1b1915;border:0;border-radius:3px;padding:8px 16px;font:bold 14px Arial,sans-serif;cursor:pointer;text-decoration:none}nav button:disabled{opacity:.35;cursor:default}nav button:focus-visible,nav a:focus-visible{outline:3px solid #f0c062;outline-offset:2px}
+@media print{@page{size:315mm 470mm;margin:0}html,body{height:auto;overflow:visible;background:none;display:block}nav,.corner{display:none}.book{width:315mm;perspective:none}.page{position:relative;transform:none!important;box-shadow:none;break-after:page;height:470mm}}
+</style></head><body>
+<div class='book' id='book'>
+<section class='page' aria-label='Pagina 1'><div class='sheet'>
+<div class='ears'><div class='ear'><b>Settimanale</b>per i professionisti del territorio</div><div class='masthead'>Il Giornale del Geometra</div><div class='ear'><b>Numero 0 (prova)</b>27/11/2026</div></div>
+<div class='motto'>Bonus, norme, catasto e professione — da fonti ufficiali e testate verificate</div>
+<div class='datebar'><span>Anno I · N. 0 (prova)</span><span>Venerdì 27 novembre 2026</span><span>Settimana dal 20 al 27 novembre</span></div>
+<div class='grid' style='margin-top:1.6cqw'>
+<div style='grid-column:1 / span 4'>
+<div class='kicker'>Professione · Stato legittimo</div>
+<h1>Stato legittimo, il nodo che blocca 132mila pratiche l'anno</h1>
+<div class='deck'>I geometri propongono un «tagliando» al DPR 380/2001 in attesa della riforma organica dell'edilizia.</div>
+<div class='byline'>Fonte: CNGeGL · 26/11/2026</div>
+<div class='body cols2'>
+<p class='drop'>L'incertezza sullo stato legittimo degli immobili continua a ostacolare interventi e pratiche edilizie. Lo scrive Marco Vignali, consigliere nazionale del Consiglio Nazionale Geometri e Geometri Laureati (CNGeGL), nella rubrica settimanale «Dentro il cerchio» su Diario DIAC, quotidiano online diretto da Giorgio Santilli.</p>
+<p>Vignali richiama i dati dello studio presentato il 18 novembre: ogni anno i geometri svolgono circa 1,3 milioni di pratiche e 132mila di queste restano bloccate.</p>
+<p>CNGeGL, Cassa Geometri e Fondazione Geometri Italiani propongono perciò un «tagliando» al DPR 380/2001, in attesa di una revisione organica della normativa edilizia. Si tratta di una proposta della categoria, non di una norma.</p>
+<p>I tre correttivi illustrati da Vignali riguardano i titoli in sanatoria, la demolizione e ricostruzione e i titoli irreperibili.</p>
+</div>
+<div class='jump' data-goto='1'>Segue a pagina 2: <b>i tre correttivi e cosa cambia per lo studio →</b></div>
+<a class='src' href='https://www.cng.it/web/guest/dettaglionotizie/-/asset_publisher/5xXCrPteqBpy/content/dentro-il-cerchio-stato-legittimo-una-proposta-per-sbloccare-132mila-pratiche-l-anno' target='_blank' rel='noopener'>Leggi la fonte: CNGeGL →</a>
+</div>
+<div class='col-rule' style='grid-column:5 / span 2'>
+<div class='box index'><h4>In questo numero</h4>
+<a data-goto='1'><span>Bonus: Superbonus e «spalma crediti»</span><span>2</span></a>
+<a data-goto='1'><span>Professione: stato legittimo</span><span>2</span></a>
+<a data-goto='1'><span>Inarcassa e convegno amianto/radon</span><span>2</span></a>
+<a data-goto='2'><span>Promemoria e fonti</span><span>3</span></a></div>
+<div class='figures' style='margin-top:1.2cqw'>
+<div class='fig'><b>1,3 mln</b>pratiche l'anno dei geometri</div>
+<div class='fig'><b>132mila</b>pratiche bloccate</div>
+<div class='fig'><b>10 anni</b>di «spalma crediti» Superbonus in discussione</div>
+<div class='fig'><b>18,5 mld</b>€ patrimonio Inarcassa</div></div>
+</div></div>
+<div class='hr'></div>
+<div class='grid'>
+<div style='grid-column:span 3'><div class='kicker'>Bonus edilizi</div><h3>Superbonus, Orsini: «assicurazioni da Giorgetti»</h3><div class='body'><p>Il presidente di Confindustria riferisce rassicurazioni dal ministro dell'Economia sul ritorno alle regole precedenti per i crediti.</p></div><div class='jump' data-goto='1'>Segue a pagina 2 →</div></div>
+<div class='col-rule' style='grid-column:span 3'><div class='kicker'>Professione</div><h3>Inarcassa: avanzo 2027 a 1,133 miliardi</h3><div class='body'><p>Approvato il bilancio di previsione dell'ente di ingegneri e architetti.</p></div><div class='jump' data-goto='1'>Segue a pagina 2 →</div></div>
+</div>
+<div class='hr'></div>
+<div class='box dark'><h4>Scadenze</h4>
+<table class='agenda'>
+<tr><td class='d'>30<small>nov 2026</small></td><td>Cassa Geometri: ultimo giorno per aderire alle garanzie sanitarie opzionali B e C ed estenderle ai familiari (polizza prorogata al 15/04/2027). <a href='https://www.cassageometri.it/assistenza-sanitaria-generali' target='_blank' rel='noopener'>Fonte →</a></td></tr>
+<tr><td class='d'>03<small>dic 2026</small></td><td>Regione Lombardia: scadenza del bando «RI.CIRCO.LO. Filiere prioritarie» per le PMI lombarde (economia circolare). <a href='https://www.bandi.regione.lombardia.it/servizi/servizio/bandi/dettaglio/ambiente-territorio/gestione-rifiuti/ri-circo-filiere-prioritarie-risorse-circolari-lombardia-sostegno-pmi-lombarde-sviluppo-azioni-economia-circolare-edizione-dedicata-ad-alcune-filiere-prioritarie-RLT12026053863' target='_blank' rel='noopener'>Fonte →</a></td></tr>
+</table></div>
+<div class='folio'><span>Il Giornale del Geometra · N. 0 (prova)</span><span>Pagina 1</span></div>
+</div><div class='corner next' data-goto='1'></div></section>
+
+<section class='page' aria-label='Pagina 2'><div class='sheet'>
+<div class='running'><span>N. 0 (prova) · 27/11/2026</span><span class='t'>Il Giornale del Geometra</span><span>Bonus edilizi · Professione</span></div>
+<div class='section'>Bonus edilizi e detrazioni</div>
+<div class='grid'>
+<div style='grid-column:1 / span 4'>
+<div class='kicker'>Superbonus · Legge di bilancio</div>
+<h2>Superbonus, Confindustria: «da Giorgetti rassicurazioni sul ritorno a ciò che era»</h2>
+<div class='byline'>Fonte: ANSA · 26/11/2026</div>
+<div class='body cols2'>
+<p class='drop'>Emanuele Orsini, presidente di Confindustria, ha dichiarato all'ANSA a margine dell'assemblea di Confindustria Umbria, ad Assisi, di aver ricevuto assicurazioni dal ministro dell'Economia Giancarlo Giorgetti, in un incontro al MEF, sul fatto che le regole del Superbonus tornino a quelle precedenti.</p>
+<p>Orsini ha definito la notizia «molto positiva», in particolare per le imprese che detengono crediti Superbonus. L'incontro era dedicato alla politica industriale nella legge di bilancio, ma il tema Superbonus, ha detto, è emerso inevitabilmente.</p>
+<p>Al centro c'è il cosiddetto «spalma crediti», una misura della manovra che distribuirebbe su dieci anni alcuni crediti Superbonus, utilizzabili in compensazione a partire dal 2027. Orsini si augura che questa direzione prosegua e che il quadro precedente venga ripristinato.</p>
+<p><b>Per lo studio.</b> Si tratta di dichiarazioni di parte, riferite dall'ANSA, e non di un atto: la manovra è ancora in discussione. Chi segue pratiche Superbonus con crediti ancora da utilizzare farà bene a non modificare programmi di compensazione o accordi con i clienti prima del testo definitivo.</p>
+</div>
+<a class='src' href='https://www.ansa.it/sito/notizie/economia/2026/11/26/orsini-sul-superbonus-rassicurazioni-da-giorgetti-che-si-torna-a-quello-che-era_8ab951a9-3a97-41dd-834a-148819d03ba7.html' target='_blank' rel='noopener'>Leggi la fonte: ANSA →</a>
+</div>
+<div class='col-rule' style='grid-column:5 / span 2'>
+<div class='box'><h4>Da sapere</h4><div class='body'><p>Lo «spalma crediti» è una misura della manovra: i crediti Superbonus interessati sarebbero utilizzabili in compensazione dal 2027, distribuiti su dieci anni.</p></div></div>
+<div class='warn'>Provvedimento non definitivo: la legge di bilancio non è ancora approvata. Non esiste un testo vigente che confermi il ritorno alle regole precedenti.</div>
+</div>
+</div>
+<div class='section'>Professione</div>
+<div class='grid'>
+<div style='grid-column:1 / span 4'>
+<div class='kicker'>Stato legittimo · segue dalla prima pagina</div>
+<h2>I tre correttivi proposti dai geometri al DPR 380/2001</h2>
+<div class='byline'>Fonte: CNGeGL · 26/11/2026</div>
+<div class='body cols2'>
+<p class='drop'>Nel suo contributo su Diario DIAC, Marco Vignali illustra tre correttivi al Testo Unico dell'edilizia, proposti da CNGeGL, Cassa Geometri e Fondazione Geometri Italiani come «tagliando» in attesa di una revisione organica.</p>
+<p>Il primo è il riconoscimento dei titoli in sanatoria ai fini dello stato legittimo. Il secondo introduce criteri mirati per gli interventi di demolizione e ricostruzione. Il terzo è una procedura per attestare l'irreperibilità dei titoli edilizi.</p>
+<p><b>Per lo studio.</b> Nulla cambia oggi: sono proposte di categoria, non norme. Resta valido il quadro vigente per la verifica dello stato legittimo; conviene però documentare con cura i titoli reperiti e le ricerche d'archivio svolte, perché la procedura sull'irreperibilità è proprio uno dei punti chiesti dalla categoria.</p>
+</div>
+<a class='src' href='https://www.cng.it/web/guest/dettaglionotizie/-/asset_publisher/5xXCrPteqBpy/content/dentro-il-cerchio-stato-legittimo-una-proposta-per-sbloccare-132mila-pratiche-l-anno' target='_blank' rel='noopener'>Leggi la fonte: CNGeGL →</a>
+</div>
+<div class='col-rule' style='grid-column:5 / span 2'>
+<h3>Inarcassa: patrimonio a 18,5 miliardi</h3>
+<div class='byline'>Fonte: ANSA · 26/11/2026</div>
+<div class='body'><p>Il Comitato dei delegati di Inarcassa (ingegneri e architetti) ha approvato il bilancio di previsione 2027: avanzo economico di 1,133 miliardi e entrate contributive di 1,836 miliardi. Patrimonio a 18,5 miliardi (agosto 2026).</p></div>
+<a class='src' href='https://www.ansa.it/sito/notizie/economia/real_estate/2026/11/26/inarcassa-185-miliardi-di-patrimonio-e-avanzo-economico-pari-a-11-miliardi_b3e00ef0-638a-4207-a14b-db8a16eedb69.html' target='_blank' rel='noopener'>ANSA →</a>
+<div class='hr-thin'></div>
+<h3>Amianto e radon: convegno a Catanzaro</h3>
+<div class='byline'>Fonte: CNGeGL · evento del 27/11/2026</div>
+<div class='body'><p>Il Collegio dei geometri di Catanzaro organizza a Edilexpo (Ente Fiera, ore 11) un convegno sulla gestione del rischio amianto e radon nella riqualificazione.</p></div>
+<a class='src' href='https://www.cng.it/web/guest/news-calendario/-/asset_publisher/hqLTbMoVmFbt/content/il-collegio-geometri-di-catanzaro-apre-a-edilexpo-il-dibattito-sulle-strategie-per-la-sicurezza-degli-edifici' target='_blank' rel='noopener'>CNGeGL →</a>
+</div>
+</div>
+<div class='folio'><span>Il Giornale del Geometra · N. 0 (prova)</span><span>Pagina 2</span></div>
+</div><div class='corner next' data-goto='2'></div></section>
+
+<section class='page' aria-label='Pagina 3'><div class='sheet'>
+<div class='running'><span>N. 0 (prova) · 27/11/2026</span><span class='t'>Il Giornale del Geometra</span><span>Promemoria · Fonti</span></div>
+<div class='section'>Promemoria</div>
+<div class='box'><h4>Notizie più vecchie di 7 giorni, ancora utili</h4>
+<div class='body'>
+<p><b>19/11/2026 · Superbonus.</b> Gusmeroli (Lega, relatore della manovra) propone di escludere dallo «spalma crediti» chi ha applicato lo sconto in fattura. <a href='https://www.ansa.it/sito/notizie/economia/real_estate/2026/11/19/gusmeroli-niente-spalma-crediti-superbonus-per-chi-ha-fatto-sconto-in-fattura_dd4decb4-a9c4-4094-b189-28cc0e45eead.html' target='_blank' rel='noopener'>ANSA →</a></p>
+<p><b>18/11/2026 · Professione.</b> Protocollo d'intesa CNGeGL–FIAIP a Roma: relazione tecnica integrata (conformità catastale e corrispondenza ai titoli edilizi) prima della messa in vendita, APE prima della promozione dell'immobile, durata triennale. <a href='https://www.cng.it/web/guest/dettaglionotizie/-/asset_publisher/5xXCrPteqBpy/content/accordo-cngegl-fiaip-verifiche-tecniche-preventive-per-compravendite-pi%C3%B9-trasparenti' target='_blank' rel='noopener'>CNGeGL →</a></p>
+<p><b>15/11/2026 · Bonus 2027.</b> Nel ddl di Bilancio 2027 proroga di un anno del bonus mobili: detrazione 50%, tetto 5.000 euro (articolo a pagamento, letta solo l'introduzione; ddl non definitivo). <a href='https://www.italiaoggi.it/diritto-e-fisco/fisco/bonus-edilizi-le-novita-fiscali-per-il-2027-tra-proroghe-e-nuove-aliquote-r6o2au0f' target='_blank' rel='noopener'>ItaliaOggi →</a></p>
+<p><b>05/11/2026 · Bonus 2027.</b> Secondo ItaliaOggi, il ddl di Bilancio approvato dal Consiglio dei Ministri conferma per il 2027 detrazione al 50% per la prima casa e 36% per gli altri immobili, tetto 96.000 euro per unità; dal 2028 il regime ordinario porterebbe al 30% con tetto 48.000 euro. Proposta non ancora legge. <a href='https://www.italiaoggi.it/diritto-e-fisco/fisco/agevolazioni-edilizie-il-tetto-di-spesa-incentivabile-nel-2027-raddoppia-e-va-a-96-mila-euro-yp45i5am' target='_blank' rel='noopener'>ItaliaOggi →</a></p>
+<p><b>01/11/2026 · Ecobonus.</b> Secondo Il Sole 24 Ore, l'aumento al 65% non è nel testo del ddl di Bilancio 2027. <a href='https://en.ilsole24ore.com/art/homes-to-miss-out-on-the-65-per-cent-eco-bonus-increase-heres-the-map-of-discounts-for-2027-AJdTDR0B' target='_blank' rel='noopener'>Il Sole 24 Ore →</a></p>
+</div></div>
+<div class='section'>Fonti utilizzate</div>
+<div class='box'><div class='body'><p>ANSA (ansa.it) · Il Sole 24 Ore (ilsole24ore.com) · ItaliaOggi (italiaoggi.it) · Consiglio Nazionale Geometri e Geometri Laureati (cng.it) · Cassa Geometri (cassageometri.it) · Regione Lombardia, Bandi e Servizi (bandi.regione.lombardia.it).</p>
+<p>Questo numero di prova non contiene la sezione Lombardia né Catasto, Appalti e Normativa nazionale: nelle fonti consultate non sono emerse notizie datate negli ultimi 7 giorni.</p></div>
+<div class='warn'>I riassunti sono generati automaticamente: prima di applicare una norma verifica sempre la fonte.</div></div>
+<div class='folio'><span>Il Giornale del Geometra · N. 0 (prova)</span><span>Pagina 3</span></div>
+</div></section>
+</div>
+<nav><button id='prev'>‹ Indietro</button><span id='count' aria-live='polite'></span><button id='next'>Volta pagina ›</button><a href='2026-11-27.pdf' download>PDF</a><a href='../'>Archivio</a></nav>
+<script>
+const pages=[...document.querySelectorAll('.page')];let cur=0;pages.forEach((p,i)=>p.style.zIndex=pages.length-i);
+function go(n){cur=Math.max(0,Math.min(pages.length-1,n));pages.forEach((p,i)=>{p.classList.toggle('turned',i<cur);p.setAttribute('aria-hidden',i!==cur)});document.getElementById('count').textContent=`Pagina ${cur+1} di ${pages.length}`;prev.disabled=cur===0;next.disabled=cur===pages.length-1}
+prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);document.querySelectorAll('[data-goto]').forEach(el=>el.addEventListener('click',()=>go(+el.dataset.goto)));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});let x0=null;book.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});book.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));x0=null});go(0);
+</script></body></html>
